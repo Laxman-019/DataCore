@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+from eda import eda
 # pip install matplotlib
 
 # Function for Loading Dataset
@@ -180,17 +181,12 @@ if uploaded_file is not None:
                 "None",
                 "Categorical Columns",
                 "Numeric Columns",
-                "Check Missing Values"
+                "Check Missing Values",
+                 "Treat Missing Values",
+                "Perform EDA"
             )
         )
 
-        # Categorical Columns
-        if option == "Categorical Columns":
-            st.table(categorical_columns(df))
-
-        # Numerical Columns
-        if option == "Numeric Columns":
-            st.table(numerical_columns(df))
 
         # Missing Values
         if option == "Check Missing Values":
@@ -202,19 +198,25 @@ if uploaded_file is not None:
             missing_value_graph(missing_df)
 
         # Statistical Summary
-        st.dataframe(statistical_summary(df))
-
+        elif option == "Statistical Summary":
+            st.dataframe(statistical_summary(df))
+            
         # Missing Value Imputation
-        if st.button("Treat Missing Values"):
+        elif option == "Treat Missing Values":
 
             df = missing_value_imputation(df)
 
-            # Dataset After Imputation
             st.subheader("Dataset After Missing Value Imputation")
+
             st.dataframe(df)
 
-            # Missing Values After Imputation
-            st.dataframe(missing_values_after_imputation(df))
+            st.dataframe(
+            missing_values_after_imputation(df)
+    )
+            
+        # Perform EDA
+        elif option == "Perform EDA":
+            eda(df)
 
     except Exception as e:
         st.error(f"Error : {e}")
